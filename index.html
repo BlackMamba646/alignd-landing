@@ -2,702 +2,999 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Align'd Wellness — Coming Soon</title>
-  <meta name="description" content="Track your cycle, log how you feel, and receive wellness insights made for your body's rhythm. Join the waitlist.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Align'd Wellness — Period &amp; cycle tracker</title>
+  <meta name="description" content="A period and cycle tracker that learns your body, not an average. Predictions you can trust, daily insights, a private community and Safe Space. Free on iPhone, in English and Arabic.">
+  <meta name="theme-color" content="#F8F5F1">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-itunes-app" content="app-id=6812498499">
+  <link rel="canonical" href="https://www.aligned-wellness.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.aligned-wellness.com/">
+  <meta property="og:title" content="Align'd Wellness — Feel more like yourself">
+  <meta property="og:description" content="A period and cycle tracker that learns your body, not an average. Free on iPhone, in English and Arabic.">
+  <meta property="og:image" content="https://www.aligned-wellness.com/assets/og-icon.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/CormorantGaramond-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/HankenGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MobileApplication","name":"Align'd Wellness","operatingSystem":"iOS 15.0 or later","applicationCategory":"HealthApplication","inLanguage":["en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"downloadUrl":"https://apps.apple.com/app/id6812498499","publisher":{"@type":"Organization","name":"Align'd Wellness Limited","url":"https://www.aligned-wellness.com/"}}
+  </script>
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    /* Fonts are bundled (subset to Latin): this page makes no third-party requests. */
+    @font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-style: normal; font-display: swap; src: url(assets/fonts/CormorantGaramond-Medium.woff2) format('woff2'); }
+    @font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-style: italic; font-display: swap; src: url(assets/fonts/CormorantGaramond-MediumItalic.woff2) format('woff2'); }
+    @font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-style: normal; font-display: swap; src: url(assets/fonts/CormorantGaramond-SemiBold.woff2) format('woff2'); }
+    @font-face { font-family: 'Hanken Grotesk'; font-weight: 400; font-display: swap; src: url(assets/fonts/HankenGrotesk-Regular.woff2) format('woff2'); }
+    @font-face { font-family: 'Hanken Grotesk'; font-weight: 500; font-display: swap; src: url(assets/fonts/HankenGrotesk-Medium.woff2) format('woff2'); }
+    @font-face { font-family: 'Hanken Grotesk'; font-weight: 600; font-display: swap; src: url(assets/fonts/HankenGrotesk-SemiBold.woff2) format('woff2'); }
 
     :root {
-      --primary: #CFA7A0;
-      --primary-dark: #A66B61;
-      --accent: #B5836B;
-      --dark: #3A3A3A;
-      --background: #F8F5F1;
-      --surface: #FFFFFF;
-      --border: #ECE3DA;
-      --text-secondary: #7E726B;
-      --text-muted: #9A8B83;
-      --text-faint: #B9ADA6;
-      --decorative-light: #EDE3D8;
-      --gradient-start: #D9BCB5;
-      --period-light: #E9C9C2;
-      --fertile-window: #E9E1D8;
-      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --blush: #CFA7A0;
+      --rose: #A66B61;
+      --clay: #B5836B;
+      --ink: #3A3A3A;
+      --paper: #F8F5F1;
+      --white: #FFFFFF;
+      --line: #ECE3DA;
+      --text-2: #7E726B;
+      --text-3: #9A8B83;
+      --sand: #EDE3D8;
+      --petal: #F4E8E4;
+      --night: #2E2826;
+      --c-period: #C4685D;
+      --c-follicular: #CFA968;
+      --c-fertile: #86A7C4;
+      --c-ovulation: #9E86C2;
+      --c-luteal: #CFA7A0;
+      --c-pre: #A66B61;
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --wrap: 1160px;
+      --gutter: 20px;
+      --ease: cubic-bezier(.2, .7, .2, 1);
     }
 
-    html { scroll-behavior: smooth; }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
-      font-family: var(--font-body);
-      background: var(--background);
-      color: var(--dark);
-      overflow-x: hidden;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Type */
+    .display { font-family: var(--serif); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; }
+    .display em { font-style: italic; color: var(--rose); }
+    .eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--clay);
+    }
+    .eyebrow .num { font-family: var(--serif); font-size: 15px; letter-spacing: .04em; color: var(--rose); font-style: italic; text-transform: none; }
+    .eyebrow::after { content: ''; flex: 0 0 48px; height: 1px; background: currentColor; opacity: .45; }
+    .lede { font-size: clamp(17px, 1.6vw, 19px); color: var(--text-2); max-width: 34em; }
+    h2.display { font-size: clamp(38px, 5.2vw, 64px); margin: 18px 0 20px; }
+
+    /* Nav */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      transition: background .3s, box-shadow .3s, backdrop-filter .3s;
+    }
+    .nav.scrolled { background: rgba(248, 245, 241, .86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 1px 2px rgba(58,58,58,.12); }
+    .brand span { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: .01em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 15px; }
+    .nav-links a { text-decoration: none; color: var(--text-2); transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 42px; padding: 0 20px; border-radius: 999px;
+      background: var(--ink); color: #fff !important; font-size: 15px; font-weight: 600; text-decoration: none;
+      transition: transform .25s var(--ease), background .25s;
+    }
+    .pill:hover { background: #222; transform: translateY(-1px); }
+    @media (max-width: 860px) { .nav-links a:not(.pill) { display: none; } }
+
+    /* Store badges (official artwork, unmodified) */
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .badge { display: block; height: 52px; transition: transform .25s var(--ease), filter .25s; }
+    .badge:hover { transform: translateY(-2px); filter: drop-shadow(0 8px 14px rgba(58,58,58,.18)); }
+    .badge img { height: 100%; width: auto; }
+    .badge.play img { border-radius: 9px; }
+    .fineprint { margin-top: 14px; font-size: 13.5px; color: var(--text-3); letter-spacing: .01em; }
+
+    /* Phone */
+    .phone {
+      position: relative; width: 100%; max-width: 300px;
+      padding: 9px; border-radius: 52px;
+      background: linear-gradient(145deg, #3b3533, #1d1a19 60%);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.06) inset,
+        0 40px 80px -30px rgba(102, 62, 54, .45),
+        0 18px 36px -18px rgba(58, 58, 58, .35);
+    }
+    .phone img { border-radius: 43px; width: 100%; aspect-ratio: 660 / 1434; object-fit: cover; background: var(--petal); }
+    .phone::after { /* the island */
+      content: ''; position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+      width: 30%; height: 24px; border-radius: 20px; background: #0d0c0c;
     }
 
-    /* ── Video Background ── */
-    .video-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .video-bg video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.18;
-    }
-    .video-bg .fallback-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        135deg,
-        #F4E8E4 0%,
-        #F0E1DC 30%,
-        #F8F5F1 60%,
-        #EDE3D8 100%
-      );
-    }
-
-    /* ── Decorative Blobs ── */
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .blob-1 {
-      width: 420px;
-      height: 420px;
-      top: -160px;
-      right: -120px;
-      background: linear-gradient(135deg, #E3C2BA, var(--primary));
-      opacity: 0.25;
-      animation: float-1 18s ease-in-out infinite;
-    }
-    .blob-2 {
-      width: 300px;
-      height: 300px;
-      top: 60px;
-      left: -100px;
-      background: var(--decorative-light);
-      opacity: 0.35;
-      animation: float-2 22s ease-in-out infinite;
-    }
-    .blob-3 {
-      width: 240px;
-      height: 240px;
-      bottom: 10%;
-      right: -60px;
-      background: linear-gradient(135deg, var(--period-light), var(--fertile-window));
-      opacity: 0.2;
-      animation: float-3 20s ease-in-out infinite;
-    }
-
-    @keyframes float-1 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(-20px, 30px) scale(1.05); }
-      66% { transform: translate(15px, -20px) scale(0.97); }
-    }
-    @keyframes float-2 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(25px, -25px) scale(1.06); }
-    }
-    @keyframes float-3 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-30px, 20px) rotate(6deg); }
-    }
-
-    /* ── Layout ── */
-    .page {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .content {
-      width: 100%;
-      max-width: 640px;
-      padding: 0 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* ── Brand Mark ── */
-    .brand {
-      margin-top: 56px;
-      font-family: var(--font-display);
-      font-size: 42px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      color: var(--dark);
-      opacity: 0;
-      animation: fade-up 0.8s ease-out 0.2s forwards;
-    }
-
-    /* ── Coming Soon Lockup ── */
-    .launch-status {
-      margin-top: 22px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      opacity: 0;
-      animation: fade-up 0.8s ease-out 0.35s forwards;
-    }
-    .launch-status .divider-line {
-      width: 40px;
-      height: 1px;
-      background: var(--primary);
-    }
-    .launch-status .status-text {
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--primary-dark);
-    }
-
-    /* ── Hero ── */
+    /* Hero */
     .hero {
-      margin-top: 40px;
-      text-align: center;
-      opacity: 0;
-      animation: fade-up 0.9s ease-out 0.5s forwards;
+      position: relative; padding: 128px 0 72px; overflow: hidden;
+      background:
+        radial-gradient(1100px 520px at 85% -10%, #F1DFDA 0%, rgba(241,223,218,0) 70%),
+        linear-gradient(180deg, #F6ECE8 0%, var(--paper) 78%);
     }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: 64px;
-      font-weight: 500;
-      line-height: 0.92;
-      color: var(--dark);
+    .hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; }
+    .hero h1 { font-size: clamp(54px, 8.2vw, 104px); margin: 22px 0 26px; }
+    .hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+    .hero h1 .line > span { display: inline-block; }
+    .hero .lede { margin-bottom: 34px; }
+    .hero-visual { position: relative; display: flex; justify-content: center; padding: 10px 0 30px; }
+    .hero-visual .phone { max-width: 318px; transform: rotate(2.5deg); }
+    .float-card {
+      position: absolute; z-index: 2;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 18px 40px -18px rgba(102, 62, 54, .35);
+      padding: 14px 16px; font-size: 13.5px; line-height: 1.35;
     }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--primary-dark);
+    .float-card small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); margin-bottom: 6px; }
+    .fc-basis { left: -6%; top: 26%; max-width: 230px; display: flex; gap: 12px; align-items: center; }
+    .fc-basis .icon { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--petal); display: grid; place-items: center; color: var(--rose); }
+    .fc-checkin { right: -4%; bottom: 14%; }
+    .fc-checkin .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 200px; }
+    .chip { display: inline-block; padding: 5px 11px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+    .hero-sprig { position: absolute; z-index: 0; right: 4%; top: 2%; width: 120px; opacity: .55; color: var(--blush); }
+
+    @media (max-width: 920px) {
+      .hero { padding-top: 104px; padding-bottom: 36px; }
+      .hero-visual { padding-bottom: 8px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+      .hero-copy { text-align: center; }
+      .hero .eyebrow, .hero .badges { justify-content: center; }
+      .hero .eyebrow::after { display: none; }
+      .hero .lede { margin-left: auto; margin-right: auto; }
+      .hero-visual .phone { max-width: 270px; }
+      .fc-basis { left: 0; top: 18%; max-width: 190px; }
+      .fc-checkin { right: 0; bottom: 10%; }
     }
-    .hero .description {
-      margin-top: 22px;
-      max-width: 380px;
-      margin-left: auto;
-      margin-right: auto;
-      font-family: var(--font-body);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--text-secondary);
+    @media (max-width: 480px) {
+      .fc-basis { left: -2px; max-width: 168px; padding: 11px 12px; top: 20%; }
+      .fc-basis .icon { display: none; }
+      .fc-checkin { right: -2px; padding: 11px 12px; }
+      .fc-checkin .chips { max-width: 150px; }
+      .badge { height: 48px; }
     }
 
-    /* ── Features Preview ── */
-    .features {
-      margin-top: 52px;
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fade-up 0.9s ease-out 0.7s forwards;
+    /* Promise strip */
+    .promises { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+    .promises ul {
+      list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0;
+      padding: 20px 0; font-size: 14.5px; color: var(--text-2);
     }
-    .feature-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 4px 14px rgba(58, 58, 58, 0.04);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .feature-pill:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(207, 167, 160, 0.18);
-    }
-    .feature-pill .icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .feature-pill .icon.blush { background: var(--period-light); }
-    .feature-pill .icon.warm { background: var(--fertile-window); }
-    .feature-pill .icon.light { background: var(--decorative-light); }
-    .feature-pill .label {
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--dark);
-    }
-    .feature-pill .sublabel {
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--text-muted);
-      margin-top: 2px;
+    .promises li { display: flex; align-items: center; }
+    .promises li + li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--blush); margin: 0 18px; }
+    .promises li bdi { font-family: 'Geeza Pro', 'Noto Naskh Arabic', 'Segoe UI', sans-serif; }
+    @media (max-width: 700px) {
+      .promises ul { flex-direction: column; align-items: center; gap: 6px; }
+      .promises li + li::before { display: none; }
     }
 
-    /* ── Waitlist Form ── */
-    .waitlist {
-      margin-top: 52px;
-      width: 100%;
-      max-width: 440px;
-      opacity: 0;
-      animation: fade-up 0.9s ease-out 0.9s forwards;
+    /* Sections */
+    section.block { padding: clamp(84px, 11vw, 140px) 0; position: relative; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 100px); align-items: center; }
+    .split.flip .split-media { order: -1; }
+    .split-media { display: flex; justify-content: center; position: relative; }
+    .split-media .phone { max-width: 300px; }
+    @media (max-width: 860px) {
+      .split, .split.flip { grid-template-columns: 1fr; }
+      .split.flip .split-media { order: 0; }
+      .split-media .phone { max-width: 272px; }
     }
-    .waitlist .form-label {
-      text-align: center;
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 500;
-      color: var(--dark);
-      margin-bottom: 6px;
+
+    /* Cycle ring (signature) */
+    .cycle { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .cycle-head { max-width: 640px; margin-bottom: clamp(36px, 5vw, 60px); }
+    .cycle-grid { display: grid; grid-template-columns: minmax(0, 470px) 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+    .ring-wrap { position: relative; width: 100%; max-width: 470px; aspect-ratio: 1; margin: 0 auto; }
+    .ring-wrap svg { width: 100%; height: 100%; overflow: visible; }
+    .ring-center { position: absolute; inset: 22%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+    .ring-center .day-label { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--text-3); }
+    .ring-center .day-num { font-variant-numeric: lining-nums tabular-nums; font-family: var(--serif); font-size: clamp(64px, 11vw, 104px); line-height: .95; font-weight: 500; }
+    .ring-center .stage { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.4vw, 26px); color: var(--rose); transition: color .4s; }
+    .day-dot { cursor: pointer; transition: r .35s var(--ease), opacity .35s; }
+    .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .phase-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper);
+      font-size: 14px; color: var(--text-2); transition: background .25s, color .25s, border-color .25s;
     }
-    .waitlist .form-sublabel {
-      text-align: center;
-      font-family: var(--font-body);
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
+    .phase-tab i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+    .phase-tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .phase-detail h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; margin-bottom: 12px; }
+    .phase-detail p.summary { color: var(--text-2); font-size: 18px; max-width: 30em; min-height: 3.2em; }
+    .feel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 28px 0 22px; max-width: 460px; }
+    .feel div { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--paper); }
+    .feel span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); }
+    .feel b { font-family: var(--serif); font-weight: 500; font-size: 22px; }
+    .chance { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-2); }
+    .chance .dots { display: inline-flex; gap: 5px; }
+    .chance .dots i { width: 9px; height: 9px; border-radius: 50%; background: #E2DAD3; transition: background .3s; }
+    .chance .dots i.on { background: #8FA88C; }
+    .fade-swap { transition: opacity .25s ease; }
+    .fade-swap.out { opacity: 0; }
+    .sources-line { margin-top: 26px; font-size: 13px; color: var(--text-3); }
+    .sources-line a { color: var(--text-2); }
+    @media (max-width: 860px) {
+      .cycle-grid { grid-template-columns: 1fr; }
+      .ring-wrap { max-width: 360px; }
+      .feel b { font-size: 19px; }
     }
-    .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
-      box-shadow: 0 14px 30px rgba(207, 167, 160, 0.12);
+
+    /* Signals list */
+    .signals { list-style: none; margin-top: 30px; border-top: 1px solid var(--line); }
+    .signals li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .signals li b { display: block; font-weight: 600; font-size: 16px; }
+    .signals li span { font-size: 15px; color: var(--text-2); }
+    .signals .tick { width: 28px; height: 28px; border-radius: 50%; background: var(--petal); color: var(--rose); display: grid; place-items: center; font-family: var(--serif); font-size: 15px; font-style: italic; }
+    .basis-note {
+      margin-top: 26px; display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-radius: 999px; background: var(--petal); font-size: 14.5px; color: var(--rose);
     }
-    .form-row {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 14px;
+
+    /* Check-in */
+    .checkin-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 30px; border-top: 1px solid var(--line); }
+    .checkin-list div { padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .checkin-list b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .checkin-list span { font-size: 14.5px; color: var(--text-2); }
+    .remind {
+      position: absolute; left: 50%; bottom: 8%; transform: translateX(-108%);
+      width: 250px; padding: 12px 14px; border-radius: 18px;
+      background: rgba(255,255,255,.94); border: 1px solid var(--line);
+      box-shadow: 0 20px 40px -20px rgba(58,58,58,.4);
+      display: grid; grid-template-columns: 34px 1fr; gap: 10px; font-size: 13px; line-height: 1.35;
     }
-    .form-row .field { flex: 1; }
-    .form-card input {
-      width: 100%;
-      padding: 14px 18px;
-      font-family: var(--font-body);
-      font-size: 15px;
-      color: var(--dark);
-      background: var(--background);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
+    .remind img { width: 34px; height: 34px; border-radius: 8px; }
+    .remind b { font-weight: 600; }
+    .remind time { float: right; color: var(--text-3); font-size: 12px; }
+    @media (max-width: 860px) { .remind { transform: translateX(-62%); bottom: 4%; width: 236px; } }
+    @media (max-width: 420px) { .checkin-list { grid-template-columns: 1fr; } }
+
+    /* Community */
+    .community { background: linear-gradient(180deg, var(--paper), #F3E8E3); }
+    .quote {
+      margin-top: 30px; padding: 22px 24px; border-radius: 20px; background: var(--white); border: 1px solid var(--line);
+      max-width: 460px;
+    }
+    .quote p { font-family: var(--serif); font-size: 23px; line-height: 1.3; }
+    .quote footer { margin-top: 10px; font-size: 13px; color: var(--text-3); }
+    .rules { list-style: none; margin-top: 26px; display: grid; gap: 10px; }
+    .rules li { display: flex; gap: 12px; align-items: baseline; color: var(--text-2); font-size: 15.5px; }
+    .rules li::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); transform: translateY(-2px); }
+
+    /* Safe Space (dark) */
+    .safe { background: var(--night); color: #F3ECE8; overflow: hidden; }
+    .safe .eyebrow { color: #D7B4AC; }
+    .safe .eyebrow .num { color: #E7C3BB; }
+    .safe .display em { color: #E7B8AE; }
+    .safe .lede { color: #BFB2AC; }
+    .safe-card {
+      width: 100%; max-width: 380px; border-radius: 28px; padding: 22px;
+      background: #F8F5F1; color: var(--ink);
+      box-shadow: 0 50px 90px -40px rgba(0,0,0,.6);
+    }
+    .safe-card header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .safe-card header b { font-family: var(--serif); font-size: 28px; font-weight: 500; }
+    .sos { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #D9534F; color: #fff; font-size: 13.5px; font-weight: 600; }
+    .sos-pulse { position: relative; }
+    .sos-pulse::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #D9534F; animation: pulse 2.4s var(--ease) infinite; z-index: -1; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+    .safe-card p.note { font-size: 13px; color: var(--text-2); margin-bottom: 16px; }
+    .line-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); margin-bottom: 8px; }
+    .line-row b { display: block; font-size: 14.5px; font-weight: 600; }
+    .line-row span { font-size: 12.5px; color: var(--text-3); }
+    .line-row .call { flex: none; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px; color: var(--rose); padding: 6px 12px; border-radius: 999px; background: var(--petal); }
+    .safe-points { list-style: none; margin-top: 30px; display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,.12); }
+    .safe-points li { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.12); display: grid; grid-template-columns: 150px 1fr; gap: 16px; font-size: 15.5px; color: #CDBFB9; }
+    .safe-points li b { color: #fff; font-weight: 600; }
+    @media (max-width: 520px) { .safe-points li { grid-template-columns: 1fr; gap: 2px; } }
+
+    /* Shop */
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+    .trust-row div { padding: 16px; border-radius: 18px; background: var(--white); border: 1px solid var(--line); }
+    .trust-row b { display: block; font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.15; margin-bottom: 6px; }
+    .trust-row span { font-size: 13.5px; color: var(--text-2); line-height: 1.45; display: block; }
+    @media (max-width: 520px) { .trust-row { grid-template-columns: 1fr; } }
+    .text-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; color: var(--rose); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(166,107,97,.35); padding-bottom: 2px; }
+    .text-link:hover { border-bottom-color: var(--rose); }
+
+    /* Index (also in the app) */
+    .index { background: var(--white); border-top: 1px solid var(--line); }
+    .index-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 90px); }
+    .index ol { list-style: none; counter-reset: idx; border-top: 1px solid var(--line); }
+    .index li { counter-increment: idx; display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .index li::before { content: counter(idx, decimal-leading-zero); font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--blush); line-height: 1.5; }
+    .index li b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.2; margin-bottom: 4px; }
+    .index li span { color: var(--text-2); font-size: 15.5px; }
+    @media (max-width: 860px) { .index-grid { grid-template-columns: 1fr; } }
+
+    /* Privacy */
+    .privacy { background: var(--petal); }
+    .privacy .statements { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: 48px; }
+    .privacy .statements div { border-top: 1px solid rgba(166,107,97,.35); padding-top: 20px; }
+    .privacy .statements b { display: block; font-family: var(--serif); font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; line-height: 1.15; margin-bottom: 10px; }
+    .privacy .statements span { color: var(--text-2); font-size: 15.5px; }
+    @media (max-width: 860px) { .privacy .statements { grid-template-columns: 1fr; } }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(32px, 6vw, 90px); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq details:first-child { border-top: 1px solid var(--line); }
+    .faq summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding: 22px 0; font-family: var(--serif); font-size: clamp(21px, 2.2vw, 25px); font-weight: 500; line-height: 1.25;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary .plus { flex: none; position: relative; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); }
+    .faq summary .plus::before, .faq summary .plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .3s var(--ease); }
+    .faq summary .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq details[open] summary .plus::after { transform: translate(-50%, -50%) rotate(0); }
+    .faq details p { padding: 0 44px 24px 0; color: var(--text-2); }
+    .faq details p a { color: var(--rose); }
+    @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+
+    /* Final CTA */
+    .cta { padding: clamp(90px, 12vw, 150px) 0; text-align: center; background: radial-gradient(800px 420px at 50% 100%, #EFD9D3 0%, rgba(239,217,211,0) 70%), var(--paper); border-top: 1px solid var(--line); }
+    .cta img.icon { width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 28px; box-shadow: 0 20px 40px -18px rgba(102,62,54,.5); }
+    .cta h2 { font-size: clamp(42px, 6.4vw, 80px); margin-bottom: 20px; }
+    .cta .lede { margin: 0 auto 34px; }
+    .cta .badges { justify-content: center; }
+    .cta-row { display: flex; align-items: center; justify-content: center; gap: 36px; }
+    .qr { display: flex; align-items: center; gap: 14px; text-align: left; padding-left: 36px; border-left: 1px solid var(--line); }
+    .qr img { width: 92px; height: 92px; padding: 8px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+    .qr span { font-size: 13.5px; color: var(--text-2); max-width: 130px; line-height: 1.4; }
+    @media (max-width: 860px), (hover: none) { .qr { display: none; } }
+
+    /* Footer */
+    footer.site { padding: 56px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 14.5px; color: var(--text-2); }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .foot-grid h4 { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; }
+    .foot-grid ul { list-style: none; display: grid; gap: 9px; }
+    .foot-grid a { text-decoration: none; }
+    .foot-grid a:hover { color: var(--ink); }
+    .foot-legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-3); }
+    .foot-legal p { max-width: 640px; }
+    @media (max-width: 700px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > div:first-child { grid-column: 1 / -1; } }
+
+    /* Open-in-app sheet */
+    .sheet-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(46, 40, 38, .42); opacity: 0; transition: opacity .35s ease; }
+    .sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 91;
+      background: var(--white); border-radius: 28px 28px 0 0;
+      padding: 12px 22px calc(30px + env(safe-area-inset-bottom));
       outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 -20px 60px -20px rgba(46,40,38,.4);
+      transform: translateY(105%); transition: transform .5s var(--ease);
+      max-width: 560px; margin: 0 auto;
     }
-    .form-card input::placeholder {
-      color: var(--text-faint);
-    }
-    .form-card input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(207, 167, 160, 0.15);
-    }
-    .form-card input.error {
-      border-color: #C97070;
-      box-shadow: 0 0 0 3px rgba(201, 112, 112, 0.12);
-    }
-    .error-text {
-      font-size: 12px;
-      color: #C97070;
-      margin-top: 6px;
-      display: none;
-    }
-    .error-text.visible { display: block; }
+    .sheet.open { transform: none; }
+    .sheet-scrim.open { opacity: 1; }
+    .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 18px; }
+    .sheet .app { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .sheet .app img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 1px 3px rgba(58,58,58,.15); }
+    .sheet .app b { display: block; font-size: 18px; font-weight: 600; }
+    .sheet .app span { font-size: 14px; color: var(--text-3); }
+    .sheet p { color: var(--text-2); font-size: 15.5px; margin-bottom: 20px; }
+    .sheet .open-btn { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 16px; background: var(--ink); color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; margin-bottom: 8px; }
+    .sheet .web-btn { display: block; width: 100%; height: 48px; border-radius: 16px; color: var(--text-2); font-size: 16px; font-weight: 500; }
 
-    .cta-btn {
-      width: 100%;
-      margin-top: 6px;
-      padding: 16px;
-      font-family: var(--font-body);
-      font-size: 16px;
-      font-weight: 600;
-      color: #FFFFFF;
-      background: var(--dark);
-      border: none;
-      border-radius: 16px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
-      position: relative;
-      overflow: hidden;
+    .toast {
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 95;
+      transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      max-width: calc(100% - 32px); width: max-content;
+      background: var(--ink); color: #fff; padding: 13px 18px; border-radius: 14px; font-size: 14.5px;
+      transition: opacity .3s, transform .3s var(--ease);
     }
-    .cta-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(58, 58, 58, 0.18);
-    }
-    .cta-btn:active { transform: translateY(0); }
-    .cta-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-    .cta-btn .spinner {
-      display: none;
-      width: 20px;
-      height: 20px;
-      border: 2.5px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
-      margin: 0 auto;
-    }
-    .cta-btn.loading .btn-text { display: none; }
-    .cta-btn.loading .spinner { display: block; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ── Success State ── */
-    .success-state {
-      display: none;
-      text-align: center;
-      padding: 32px 20px;
-    }
-    .success-state.visible {
-      display: block;
-      animation: fade-up 0.6s ease-out;
-    }
-    .success-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gradient-start), var(--primary));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 18px;
-      box-shadow: 0 14px 30px rgba(207, 167, 160, 0.35);
-    }
-    .success-icon svg { width: 28px; height: 28px; }
-    .success-state h3 {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 500;
-      color: var(--dark);
-      margin-bottom: 8px;
-    }
-    .success-state p {
-      font-family: var(--font-body);
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* ── Privacy ── */
-    .privacy-note {
-      margin-top: 16px;
-      text-align: center;
-      font-family: var(--font-body);
-      font-size: 12px;
-      color: var(--text-faint);
-    }
-    .privacy-note a {
-      color: var(--text-muted);
-      text-decoration: underline;
-      text-decoration-color: var(--border);
-      text-underline-offset: 2px;
-    }
-    .privacy-note a:hover { color: var(--primary-dark); }
-
-    /* ── Footer ── */
-    footer {
-      margin-top: auto;
-      padding: 48px 28px 32px;
-      text-align: center;
-      width: 100%;
-      opacity: 0;
-      animation: fade-up 0.9s ease-out 1.1s forwards;
-    }
-    footer .footer-brand {
-      font-family: var(--font-body);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.3em;
-      color: var(--text-faint);
-      text-transform: uppercase;
-    }
-    footer .footer-copy {
-      margin-top: 8px;
-      font-family: var(--font-body);
-      font-size: 12px;
-      color: var(--text-faint);
-    }
-    footer .footer-links {
-      margin-top: 12px;
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-    }
-    footer .footer-links a {
-      font-family: var(--font-body);
-      font-size: 12px;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    footer .footer-links a:hover { color: var(--primary-dark); }
-
-    /* ── Animations ── */
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .brand { margin-top: 36px; font-size: 32px; }
-      .launch-status { margin-top: 16px; gap: 14px; }
-      .launch-status .divider-line { width: 28px; }
-      .launch-status .status-text { font-size: 13px; letter-spacing: 0.18em; }
-      .hero { margin-top: 28px; }
-      .hero h1 { font-size: 46px; }
-      .hero .description { font-size: 14px; max-width: 300px; margin-top: 16px; }
-      .features { margin-top: 32px; gap: 10px; flex-direction: column; align-items: stretch; }
-      .feature-pill { padding: 14px 18px; border-radius: 16px; }
-      .waitlist { margin-top: 36px; max-width: 100%; }
-      .waitlist .form-label { font-size: 22px; }
-      .waitlist .form-sublabel { margin-bottom: 18px; }
-      .form-row { flex-direction: column; gap: 10px; }
-      .form-card { padding: 22px 18px; border-radius: 20px; }
-      .form-card input { padding: 15px 16px; font-size: 16px; border-radius: 12px; }
-      .cta-btn { padding: 17px; font-size: 16px; border-radius: 14px; }
-      .privacy-note { margin-top: 14px; }
-      footer { padding: 32px 20px 28px; }
-
-      /* Shrink blobs on mobile */
-      .blob-1 { width: 240px; height: 240px; top: -100px; right: -80px; opacity: 0.18; }
-      .blob-2 { width: 180px; height: 180px; top: 40px; left: -70px; opacity: 0.25; }
-      .blob-3 { width: 160px; height: 160px; bottom: 8%; right: -50px; opacity: 0.15; }
-
-      /* Adjust video for mobile */
-      .video-bg video { opacity: 0.14; object-position: center 35%; }
-    }
-
-    @media (max-width: 380px) {
-      .hero h1 { font-size: 40px; }
-      .hero .description { font-size: 13px; max-width: 270px; }
-      .content { padding: 0 18px; }
-      .feature-pill { padding: 12px 14px; }
-      .feature-pill .label { font-size: 13px; }
-      .feature-pill .sublabel { font-size: 11px; }
-      .form-card { padding: 18px 14px; }
-    }
-
-    /* Safe area for notch phones */
-    @supports (padding-top: env(safe-area-inset-top)) {
-      .brand { margin-top: calc(36px + env(safe-area-inset-top)); }
-      footer { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+    /* Motion */
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal.d1 { transition-delay: .08s; } .js .reveal.d2 { transition-delay: .16s; } .js .reveal.d3 { transition-delay: .24s; }
+    .js .hero h1 .line > span { transform: translateY(105%); transition: transform 1.1s var(--ease); }
+    .js .hero h1 .line:nth-child(2) > span { transition-delay: .1s; }
+    .js.loaded .hero h1 .line > span { transform: none; }
+    .floaty { animation: floaty 7s ease-in-out infinite; }
+    .floaty.slow { animation-duration: 9s; animation-delay: -3s; }
+    @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal, .js .hero h1 .line > span { opacity: 1; transform: none; transition: none; }
+      .floaty, .sos-pulse::before { animation: none; }
+      .sheet, .sheet-scrim { transition: none; }
     }
   </style>
 </head>
 <body>
+  <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Background -->
-  <div class="video-bg">
-    <div class="fallback-gradient"></div>
-    <video id="bgVideo" autoplay muted loop playsinline>
-      <source src="commercial.mp4" type="video/mp4">
-    </video>
-  </div>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Align'd Wellness, back to top">
+        <img src="assets/app-icon.png" alt="" width="34" height="34">
+        <span>Align'd</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#cycle">How it works</a>
+        <a href="#safe-space">Safe Space</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a class="pill" href="https://apps.apple.com/app/id6812498499" data-store="ios">Get the app</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Decorative blobs -->
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
-
-  <!-- Page -->
-  <div class="page">
-    <div class="content">
-
-      <!-- Brand Mark -->
-      <div class="brand">Align'd</div>
-
-      <!-- Coming Soon -->
-      <div class="launch-status">
-        <span class="divider-line"></span>
-        <span class="status-text">Launching Soon</span>
-        <span class="divider-line"></span>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <svg class="hero-sprig" viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M60 158C62 110 58 70 76 20"/><path d="M66 96c-18-4-30-18-32-34 16 2 30 14 32 34Z"/><path d="M70 62c14-6 22-20 22-34-14 4-22 16-22 34Z"/><path d="M63 128c-14 0-26-10-30-22 14-1 26 8 30 22Z"/>
+      </svg>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Period &amp; cycle tracker</p>
+          <h1 class="display">
+            <span class="line"><span>Feel more like</span></span>
+            <span class="line"><span><em>yourself.</em></span></span>
+          </h1>
+          <p class="lede">Align'd learns your body, not an average. Know when your period is coming, what each phase may bring, and where to turn when you need support. In English and Arabic.</p>
+          <div class="badges">
+            <a class="badge ios" href="https://apps.apple.com/app/id6812498499" data-store="ios"><img src="assets/badges/app-store.svg" alt="Download on the App Store" width="156" height="52"></a>
+            <a class="badge play" href="https://play.google.com/store/apps/details?id=com.scalaralabs.aligndwellness" data-store="play"><img src="assets/badges/google-play.png" alt="Get it on Google Play" width="175" height="52"></a>
+          </div>
+          <p class="fineprint">Free · No subscriptions · iPhone with iOS 15 or later</p>
+        </div>
+        <div class="hero-visual reveal d2">
+          <div class="phone">
+            <picture>
+              <source srcset="assets/screens/home.webp" type="image/webp">
+              <img src="assets/screens/home.jpg" width="660" height="1434" alt="Align'd home screen: luteal phase, day 20, period in 8 days, based on 8 cycles, with daily insights" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="float-card fc-basis floaty">
+            <span class="icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.6-3h4.8L15 6M9 18l.6 3h4.8l.6-3M12 9.5V12l1.6 1"/></svg>
+            </span>
+            <div><small>Prediction</small>Based on 8 cycles · your wrist temperature</div>
+          </div>
+          <div class="float-card fc-checkin floaty slow">
+            <small>Tonight's check-in</small>
+            <div class="chips"><span class="chip">Calm</span><span class="chip">Steady energy</span><span class="chip">Mild cramps</span></div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <!-- Hero -->
-      <section class="hero">
-        <h1>Feel more<br><em>like yourself.</em></h1>
-        <p class="description">Track your cycle, log how you feel, and receive wellness insights made for your body's rhythm.</p>
-      </section>
-
-      <!-- Feature Pills -->
-      <section class="features">
-        <div class="feature-pill">
-          <div class="icon blush">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A66B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
-          </div>
-          <div>
-            <div class="label">Cycle Tracking</div>
-            <div class="sublabel">Predictions tailored to you</div>
-          </div>
-        </div>
-        <div class="feature-pill">
-          <div class="icon warm">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A66B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-6 0v4"/><path d="M18 21H6a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2z"/><circle cx="12" cy="16" r="1"/></svg>
-          </div>
-          <div>
-            <div class="label">Daily Check-ins</div>
-            <div class="sublabel">Mood, energy &amp; symptoms</div>
-          </div>
-        </div>
-        <div class="feature-pill">
-          <div class="icon light">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A66B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </div>
-          <div>
-            <div class="label">Wellness Insights</div>
-            <div class="sublabel">Personalized to your rhythm</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Waitlist Form -->
-      <section class="waitlist" id="waitlist">
-        <h2 class="form-label">Join the waitlist</h2>
-        <p class="form-sublabel">Be the first to know when we launch.</p>
-
-        <div class="form-card" id="formCard">
-          <form id="waitlistForm" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <input type="text" id="firstName" name="first_name" placeholder="First name" autocomplete="given-name" required>
-              </div>
-              <div class="field">
-                <input type="email" id="email" name="email" placeholder="Email address" autocomplete="email" required>
-                <div class="error-text" id="emailError">Please enter a valid email address.</div>
-              </div>
-            </div>
-            <button type="submit" class="cta-btn" id="submitBtn">
-              <span class="btn-text">Join the Waitlist</span>
-              <div class="spinner"></div>
-            </button>
-          </form>
-        </div>
-
-        <div class="success-state" id="successState">
-          <div class="success-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <h3>You're on the list!</h3>
-          <p>We'll let you know as soon as Align'd Wellness is ready. Keep an eye on your inbox.</p>
-        </div>
-
-        <p class="privacy-note">We respect your privacy. <a href="privacy-policy.html" target="_blank">Privacy Policy</a></p>
-      </section>
-
+    <div class="promises">
+      <div class="wrap">
+        <ul>
+          <li>No ads, ever</li>
+          <li>We never sell your data</li>
+          <li>No trackers, not even on this site</li>
+          <li>English &amp;&nbsp;<bdi lang="ar">العربية</bdi></li>
+          <li>Every health fact cites its source</li>
+        </ul>
+      </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-      <div class="footer-brand">Align'd Wellness</div>
-      <div class="footer-copy">&copy; 2026 Align'd Wellness. All rights reserved.</div>
-      <div class="footer-links">
-        <a href="privacy-policy.html" target="_blank">Privacy</a>
-        <a href="terms-of-use.html" target="_blank">Terms</a>
-        <a href="partner.html">Partner with us</a>
+    <!-- 01 The cycle -->
+    <section class="block cycle" id="cycle">
+      <div class="wrap">
+        <div class="cycle-head reveal">
+          <p class="eyebrow"><span class="num">01</span> Your month, day by day</p>
+          <h2 class="display">Every phase, <em>explained</em> as it happens.</h2>
+          <p class="lede">Each morning Align'd tells you where you are in your cycle, how you might feel, and your chance of getting pregnant, so nothing catches you off guard. Tap through an example cycle.</p>
+        </div>
+        <div class="cycle-grid">
+          <div class="ring-wrap reveal">
+            <svg viewBox="0 0 400 400" id="ring" role="img" aria-label="An example 28-day cycle shown as a ring of days, coloured by phase">
+              <g id="ring-arcs"></g>
+              <g id="ring-dots"></g>
+            </svg>
+            <div class="ring-center" aria-hidden="true">
+              <span class="day-label">Day</span>
+              <span class="day-num" id="ring-day">1</span>
+              <span class="stage" id="ring-stage">Period</span>
+            </div>
+          </div>
+          <div class="phase-detail reveal d1" aria-live="polite">
+            <div class="phase-tabs" id="phase-tabs" role="group" aria-label="Cycle phases"></div>
+            <div class="fade-swap" id="phase-body">
+              <h3 id="phase-title">Period</h3>
+              <p class="summary" id="phase-summary"></p>
+              <div class="feel">
+                <div><span>Energy</span><b id="f-energy"></b></div>
+                <div><span>Mood</span><b id="f-mood"></b></div>
+                <div><span>Sleep</span><b id="f-sleep"></b></div>
+              </div>
+              <p class="chance"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="f-chance"></span></p>
+            </div>
+            <p class="sources-line">An example 28-day cycle; yours is predicted from your own history. Based on <a href="https://my.clevelandclinic.org/health/articles/10132-menstrual-cycle" rel="noopener" target="_blank">Cleveland Clinic</a>, <a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/" rel="noopener" target="_blank">NHS</a> and <a href="https://www.womenshealth.gov/menstrual-cycle/your-menstrual-cycle" rel="noopener" target="_blank">OWH</a>. Predictions are not a form of contraception.</p>
+          </div>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- 02 Predictions -->
+    <section class="block" id="predictions">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow"><span class="num">02</span> Predictions</p>
+          <h2 class="display">Built on <em>your</em> cycles, not on 28 days.</h2>
+          <p class="lede">Most trackers start from an average. Align'd starts from you: the middle of your own cycle lengths, so one unusual month doesn't throw everything off. Irregular cycles, PCOS and perimenopause get an honest, wider window instead of false certainty.</p>
+          <ul class="signals">
+            <li><span class="tick">i</span><div><b>Your period history</b><span>The more you log, the closer it gets.</span></div></li>
+            <li><span class="tick">ii</span><div><b>Ovulation tests &amp; temperature</b><span>A positive LH test or a temperature shift pins down ovulation.</span></div></li>
+            <li><span class="tick">iii</span><div><b>Apple Watch wrist temperature</b><span>Spots the rise after ovulation automatically, read from Apple Health.</span></div></li>
+            <li><span class="tick">iv</span><div><b>Your own rhythm after ovulation</b><span>Learned from your past cycles, then used to predict your next period.</span></div></li>
+          </ul>
+          <p class="basis-note">Every prediction shows what it's based on.</p>
+        </div>
+        <div class="split-media reveal d2">
+          <div class="phone">
+            <picture>
+              <source srcset="assets/screens/calendar.webp" type="image/webp">
+              <img src="assets/screens/calendar.jpg" width="660" height="1434" loading="lazy" alt="Align'd cycle calendar showing period, fertile window, ovulation and predicted days">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Check-in -->
+    <section class="block" id="checkin" style="padding-top: 0">
+      <div class="wrap split flip">
+        <div class="reveal">
+          <p class="eyebrow"><span class="num">03</span> Daily check-in</p>
+          <h2 class="display">Thirty seconds, <em>every evening.</em></h2>
+          <p class="lede">A gentle reminder at 8 pm asks how you really are. Over a few cycles, the patterns start to show: which days bring cramps, when sleep slips, what lifts your energy.</p>
+          <div class="checkin-list">
+            <div><b>Mood</b><span>From amazing to irritable</span></div>
+            <div><b>Energy &amp; sleep</b><span>High, medium or low</span></div>
+            <div><b>Symptoms</b><span>Cramps, bloating, headaches…</span></div>
+            <div><b>Flow &amp; discharge</b><span>For a clearer picture</span></div>
+          </div>
+        </div>
+        <div class="split-media reveal d2">
+          <div class="phone">
+            <picture>
+              <source srcset="assets/screens/checkin.webp" type="image/webp">
+              <img src="assets/screens/checkin.jpg" width="660" height="1434" loading="lazy" alt="Align'd daily check-in: How are you, really? Mood, energy, sleep, stress and symptoms">
+            </picture>
+          </div>
+          <div class="remind floaty slow" aria-hidden="true">
+            <img src="assets/app-icon.png" alt="" width="34" height="34">
+            <div><time>8:00 PM</time><b>Align'd</b><br>How was today? Your check-in takes 30 seconds.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Community -->
+    <section class="block community" id="community">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow"><span class="num">04</span> Community</p>
+          <h2 class="display">Ask what you'd only ask <em>a friend.</em></h2>
+          <p class="lede">Talk about periods, PMS, fertility and sleep with women who get it, under an anonymous name. Nobody sees who you are.</p>
+          <ul class="rules">
+            <li>Anonymous by design: no real names, no photos</li>
+            <li>Kind and moderated, with clear community rules</li>
+            <li>Report, hide or block any post in a tap</li>
+          </ul>
+        </div>
+        <div class="split-media reveal d2">
+          <div class="phone">
+            <picture>
+              <source srcset="assets/screens/community.webp" type="image/webp">
+              <img src="assets/screens/community.jpg" width="660" height="1434" loading="lazy" alt="Align'd community: anonymous discussions about periods, PMS, fertility and sleep">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Safe Space -->
+    <section class="block safe" id="safe-space">
+      <div class="wrap split flip">
+        <div class="reveal">
+          <p class="eyebrow"><span class="num">05</span> Safe Space</p>
+          <h2 class="display">When you need help, it's <em>one tap away.</em></h2>
+          <p class="lede">Some days aren't about your cycle. Safe Space puts emergency numbers, support lines and the nearest help in one quiet place in the app.</p>
+          <ul class="safe-points">
+            <li><b>SOS</b><span>Call emergency services straight from the app.</span></li>
+            <li><b>Talk to someone</b><span>Helplines for the UAE, UK, India and the US, matched to where you are.</span></li>
+            <li><b>Help near you</b><span>The nearest hospitals, police stations and pharmacies.</span></li>
+            <li><b>Safety plan</b><span>Practical steps to prepare, kept private on your phone.</span></li>
+          </ul>
+        </div>
+        <div class="split-media reveal d2">
+          <div class="safe-card" aria-hidden="true">
+            <header><b>Safe Space</b><span class="sos sos-pulse">SOS 999</span></header>
+            <p class="note">If you are in immediate danger, call 999.</p>
+            <div class="line-row"><div><b>Police</b><span>Emergencies and immediate danger</span></div><span class="call">999</span></div>
+            <div class="line-row"><div><b>Ambulance</b><span>Medical emergencies</span></div><span class="call">998</span></div>
+            <div class="line-row"><div><b>Dubai Foundation for Women and Children</b><span>Support and shelter</span></div><span class="call">800 111</span></div>
+            <div class="line-row"><div><b>National Mental Support Line</b><span>Someone to talk to</span></div><span class="call">800 4673</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Shop -->
+    <section class="block" id="shop">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow"><span class="num">06</span> Shop</p>
+          <h2 class="display">A shop you can <em>actually trust.</em></h2>
+          <p class="lede">Wellness products and trusted services from Align'd and carefully checked UAE businesses, inside the app. Pay with Apple Pay or card and follow your delivery to the door.</p>
+          <div class="trust-row">
+            <div><b>Verified sellers</b><span>Every business's trade licence is checked before it can sell.</span></div>
+            <div><b>Reviewed listings</b><span>No miracle cures: every product is approved by our team.</span></div>
+            <div><b>Refunds that happen</b><span>If a seller can't ship, you're refunded automatically.</span></div>
+          </div>
+          <a class="text-link" href="https://sellers.aligned-wellness.com" rel="noopener">Run a wellness business? Sell on Align'd →</a>
+        </div>
+        <div class="split-media reveal d2">
+          <div class="phone">
+            <picture>
+              <source srcset="assets/screens/shop.webp" type="image/webp">
+              <img src="assets/screens/shop.jpg" width="660" height="1434" loading="lazy" alt="Align'd shop with wellness products and services, priced in AED">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Also in the app -->
+    <section class="block index" id="more">
+      <div class="wrap index-grid">
+        <div class="reveal">
+          <p class="eyebrow">Also in Align'd</p>
+          <h2 class="display">The small things that <em>add up.</em></h2>
+        </div>
+        <ol class="reveal d1">
+          <li><div><b>Apple Health</b><span>Read-only heart rate, heart rate variability and temperature to sharpen your predictions. Nothing is ever written back.</span></div></li>
+          <li><div><b>Pregnancy mode</b><span>When you're expecting, Home follows your pregnancy week by week instead of your cycle.</span></div></li>
+          <li><div><b>Reminders that help</b><span>A heads-up before your period, your fertile window and the days PMS usually starts.</span></div></li>
+          <li><div><b>Fully bilingual</b><span>Every screen in English and Arabic, laid out right to left when you choose Arabic.</span></div></li>
+          <li><div><b>Sources, always</b><span>Health information in the app links to where it comes from: NHS, Cleveland Clinic, ACOG and more.</span></div></li>
+          <li><div><b>Backup, if you want it</b><span>Sign in to keep your data safe and restore it on a new phone. Or don't, and it never leaves yours.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="block privacy" id="privacy">
+      <div class="wrap">
+        <div class="reveal" style="max-width: 720px">
+          <p class="eyebrow">Privacy</p>
+          <h2 class="display">Your body. Your data. <em>Your call.</em></h2>
+          <p class="lede">Cycle data is some of the most personal information there is. We built Align'd so you never have to wonder where yours goes.</p>
+        </div>
+        <div class="statements">
+          <div class="reveal"><b>It stays on your phone.</b><span>If you never sign in, your cycles, logs and check-ins never leave your device.</span></div>
+          <div class="reveal d1"><b>No ads. No selling. No trackers.</b><span>Your health data is never used for advertising or sold to anyone. This website doesn't track you either.</span></div>
+          <div class="reveal d2"><b>Delete means delete.</b><span>Delete your account in the app and your data is removed from our servers straight away.</span></div>
+        </div>
+        <a class="text-link reveal" href="privacy-policy.html">Read our privacy policy →</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block faq" id="faq">
+      <div class="wrap faq-grid">
+        <div class="reveal">
+          <p class="eyebrow">Questions</p>
+          <h2 class="display">Good to <em>know.</em></h2>
+          <p class="lede">Something else on your mind? Write to <a href="mailto:support@aligned-wellness.com" style="color: var(--rose)">support@aligned-wellness.com</a>.</p>
+        </div>
+        <div class="reveal d1">
+          <details><summary>Is Align'd free?<span class="plus" aria-hidden="true"></span></summary><p>Yes. Align'd is free to download and use, with no subscriptions. The Shop sells products and services separately, and you only pay for what you order.</p></details>
+          <details><summary>Does it work if my cycles are irregular or I have PCOS?<span class="plus" aria-hidden="true"></span></summary><p>Yes. Align'd never assumes a 28-day cycle. It learns from your own history, and when your cycles vary, or you've told it about PCOS or perimenopause, it gives you a wider, honest window instead of a single date it can't be sure of.</p></details>
+          <details><summary>Can I use it to avoid getting pregnant?<span class="plus" aria-hidden="true"></span></summary><p>No. Align'd's predictions are estimates to help you understand your body. They are not a form of contraception. Talk to your doctor about birth control that's right for you.</p></details>
+          <details><summary>Do I need an account?<span class="plus" aria-hidden="true"></span></summary><p>No. You can use Align'd without signing in, and your data stays on your phone. Signing in (with Apple, Google or email) adds backup, the community and the shop.</p></details>
+          <details><summary>Is it available in Arabic?<span class="plus" aria-hidden="true"></span></summary><p>Yes. The whole app is in English and Arabic. It follows your phone's language, and you can switch anytime in Settings.</p></details>
+          <details><summary>Is there an Android version?<span class="plus" aria-hidden="true"></span></summary><p data-play-answer>Align'd is on iPhone today, and the Android app is on its way to Google Play.</p></details>
+          <details><summary>I run a wellness business. Can I sell on Align'd?<span class="plus" aria-hidden="true"></span></summary><p>We'd love to hear from you. Apply on the <a href="https://sellers.aligned-wellness.com" rel="noopener">Seller Portal</a> with your trade licence, or see <a href="partner.html">partnerships</a> for clinics and organisations.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta">
+      <div class="wrap reveal">
+        <img class="icon" src="assets/app-icon.png" alt="" width="88" height="88" loading="lazy">
+        <h2 class="display">Start with <em>today.</em></h2>
+        <p class="lede">Log your last period and Align'd starts learning your rhythm right away.</p>
+        <div class="cta-row">
+          <div class="badges">
+            <a class="badge ios" href="https://apps.apple.com/app/id6812498499" data-store="ios"><img src="assets/badges/app-store.svg" alt="Download on the App Store" width="156" height="52" loading="lazy"></a>
+            <a class="badge play" href="https://play.google.com/store/apps/details?id=com.scalaralabs.aligndwellness" data-store="play"><img src="assets/badges/google-play.png" alt="Get it on Google Play" width="175" height="52" loading="lazy"></a>
+          </div>
+          <div class="qr">
+            <img src="assets/qr-app-store.svg" alt="QR code linking to Align'd on the App Store" width="92" height="92" loading="lazy">
+            <span>Scan with your iPhone camera to download</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="#top"><img src="assets/app-icon.png" alt="" width="34" height="34" loading="lazy"><span>Align'd</span></a>
+          <p style="margin-top: 14px; max-width: 320px">A period and cycle tracker that learns your body. Made for women in the Gulf and beyond.</p>
+        </div>
+        <div>
+          <h4>Align'd</h4>
+          <ul>
+            <li><a href="#cycle">How it works</a></li>
+            <li><a href="#safe-space">Safe Space</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="mailto:support@aligned-wellness.com">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Business &amp; legal</h4>
+          <ul>
+            <li><a href="https://sellers.aligned-wellness.com" rel="noopener">Sell on Align'd</a></li>
+            <li><a href="partner.html">Partner with us</a></li>
+            <li><a href="privacy-policy.html">Privacy policy</a></li>
+            <li><a href="terms-of-use.html">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-legal">
+        <p>Align'd is not a medical device and does not replace advice from a doctor. Predictions are estimates and not a form of contraception.</p>
+        <span>© <span id="year">2026</span> Align'd Wellness Limited</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Open in the App Store (phones) -->
+  <div class="sheet-scrim" id="sheet-scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" hidden>
+    <div class="grab" aria-hidden="true"></div>
+    <div class="app">
+      <img src="assets/app-icon.png" alt="" width="64" height="64">
+      <div><b id="sheet-title">Align'd Wellness</b><span>Period &amp; cycle tracker · Free</span></div>
+    </div>
+    <p id="sheet-text">Align'd works best in the app: predictions, daily insights, reminders and your check-in, all in one place.</p>
+    <a class="open-btn" id="sheet-open" href="https://apps.apple.com/app/id6812498499">Open in the App Store</a>
+    <button class="web-btn" id="sheet-web" type="button">Continue to website</button>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Supabase JS -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script>
-    const SUPABASE_URL = 'https://mdhhrxmxozeekepxprle.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kaGhyeG14b3plZWtlcHhwcmxlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNjA5MjQsImV4cCI6MjEwMjYzNjkyNH0.rfkPg7QdFzcMsuDO6yInbqvVM1p26JHHLA3KtzN1W6E';
+  (function () {
+    'use strict';
 
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    // Store links. Flip PLAY_LIVE to true once the Android app is public on Google Play.
+    var APP_STORE_URL = 'https://apps.apple.com/app/id6812498499';
+    var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.scalaralabs.aligndwellness';
+    var PLAY_LIVE = false;
 
-    const form = document.getElementById('waitlistForm');
-    const formCard = document.getElementById('formCard');
-    const successState = document.getElementById('successState');
-    const submitBtn = document.getElementById('submitBtn');
-    const emailInput = document.getElementById('email');
-    const emailError = document.getElementById('emailError');
-    const firstNameInput = document.getElementById('firstName');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/.test(ua);
 
-    function isValidEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    function store(key, value) {
+      try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; }
     }
 
-    emailInput.addEventListener('input', () => {
-      emailInput.classList.remove('error');
-      emailError.classList.remove('visible');
-    });
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const firstName = firstNameInput.value.trim();
-      const email = emailInput.value.trim();
-
-      if (!isValidEmail(email)) {
-        emailInput.classList.add('error');
-        emailError.classList.add('visible');
-        emailInput.focus();
-        return;
-      }
-
-      submitBtn.classList.add('loading');
-      submitBtn.disabled = true;
-
-      try {
-        const { error } = await sb
-          .from('waitlist')
-          .insert([{
-            first_name: firstName || null,
-            email: email,
-            source: 'coming-soon-page'
-          }]);
-
-        if (error) {
-          if (error.code === '23505') {
-            formCard.style.display = 'none';
-            successState.classList.add('visible');
-            successState.querySelector('h3').textContent = "You're already on the list!";
-            successState.querySelector('p').textContent = "We have your email. We'll be in touch soon.";
-          } else {
-            throw error;
-          }
-        } else {
-          formCard.style.display = 'none';
-          successState.classList.add('visible');
-        }
-      } catch (err) {
-        emailError.textContent = 'Something went wrong. Please try again.';
-        emailError.classList.add('visible');
-        submitBtn.classList.remove('loading');
-        submitBtn.disabled = false;
-      }
-    });
-
-    // Load background video if available
-    function loadBgVideo(url) {
-      if (!url) return;
-      const video = document.getElementById('bgVideo');
-      video.querySelector('source').src = url;
-      video.load();
-      video.style.display = 'block';
-      video.play().catch(() => {});
+    // Toast
+    var toastEl = document.getElementById('toast'), toastTimer;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3600);
     }
+
+    // Google Play badge: until the listing is public, explain instead of opening an empty page.
+    if (PLAY_LIVE) {
+      document.querySelectorAll('[data-play-answer]').forEach(function (p) {
+        p.innerHTML = 'Yes. Get Align\'d on <a href="' + PLAY_URL + '" rel="noopener">Google Play</a>.';
+      });
+    }
+    document.querySelectorAll('[data-store="play"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (PLAY_LIVE) return;
+        e.preventDefault();
+        toast('Align\'d is coming to Google Play soon. On iPhone? It\'s on the App Store now.');
+      });
+    });
+
+    // Nav background once scrolled
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 12); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Reveal on scroll
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('loaded'); }); });
+
+    // ---- Cycle ring -------------------------------------------------------
+    // Copy mirrors the app's daily insights (DailyInsight / app_en.arb).
+    var STAGES = {
+      period:     { name: 'Period', color: 'var(--c-period)', from: 1, to: 5, chance: 1, chanceText: 'Low chance of getting pregnant',
+                    summary: 'Hormones are at their lowest, so it’s normal to feel tired and want to slow down.', energy: 'Low', mood: 'Inward', sleep: 'Restless' },
+      follicular: { name: 'Follicular phase', color: 'var(--c-follicular)', from: 6, to: 8, chance: 1, chanceText: 'Low chance of getting pregnant',
+                    summary: 'Rising estrogen tends to lift mood, focus and motivation.', energy: 'Returning', mood: 'Upbeat', sleep: 'Better' },
+      fertile:    { name: 'Fertile window', color: 'var(--c-fertile)', from: 9, to: 13, chance: 2, chanceText: 'Medium chance of getting pregnant',
+                    summary: 'Estrogen is near its peak — many people feel more social, confident and attractive.', energy: 'High', mood: 'Confident', sleep: 'Good' },
+      ovulation:  { name: 'Ovulation', color: 'var(--c-ovulation)', from: 14, to: 14, chance: 3, chanceText: 'High chance of getting pregnant',
+                    summary: 'An LH surge triggers ovulation. Energy often peaks, and some feel a brief one-sided twinge.', energy: 'Peak', mood: 'Outgoing', sleep: 'Good' },
+      luteal:     { name: 'Luteal phase', color: 'var(--c-luteal)', from: 15, to: 23, chance: 1, chanceText: 'Low chance of getting pregnant',
+                    summary: 'Progesterone rises after ovulation, which can feel calming and make you hungrier.', energy: 'Steady', mood: 'Calm', sleep: 'Deep' },
+      pre:        { name: 'Before your period', color: 'var(--c-pre)', from: 24, to: 28, chance: 1, chanceText: 'Low chance of getting pregnant',
+                    summary: 'Hormones drop before your period — irritability, cravings and bloating are common.', energy: 'Lower', mood: 'Sensitive', sleep: 'Lighter' }
+    };
+    var ORDER = ['period', 'follicular', 'fertile', 'ovulation', 'luteal', 'pre'];
+    var DAYS = 28, CX = 200, CY = 200, R = 168;
+    function stageOf(d) { for (var i = 0; i < ORDER.length; i++) { var s = STAGES[ORDER[i]]; if (d >= s.from && d <= s.to) return ORDER[i]; } return 'pre'; }
+    function chanceFor(d) { return (d >= 12 && d <= 14) ? 3 : STAGES[stageOf(d)].chance; }
+    function chanceTextFor(d) { return chanceFor(d) === 3 ? 'High chance of getting pregnant' : STAGES[stageOf(d)].chanceText; }
+    function pt(day, r) {
+      var a = (-90 + (day - 1) * 360 / DAYS) * Math.PI / 180;
+      return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+    }
+    var NS = 'http://www.w3.org/2000/svg';
+    var arcs = document.getElementById('ring-arcs'), dotsG = document.getElementById('ring-dots');
+    // Faint guide circle + a soft arc per phase
+    var guide = document.createElementNS(NS, 'circle');
+    guide.setAttribute('cx', CX); guide.setAttribute('cy', CY); guide.setAttribute('r', R);
+    guide.setAttribute('fill', 'none'); guide.setAttribute('stroke', '#EFE7DF'); guide.setAttribute('stroke-width', '1');
+    arcs.appendChild(guide);
+    ORDER.forEach(function (key) {
+      var s = STAGES[key];
+      var p1 = pt(s.from - 0.42, R + 22), p2 = pt(s.to + 0.42, R + 22);
+      var large = ((s.to - s.from + 0.84) * 360 / DAYS) > 180 ? 1 : 0;
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', 'M' + p1[0] + ' ' + p1[1] + ' A ' + (R + 22) + ' ' + (R + 22) + ' 0 ' + large + ' 1 ' + p2[0] + ' ' + p2[1]);
+      path.setAttribute('fill', 'none'); path.setAttribute('stroke', s.color); path.setAttribute('stroke-width', '3');
+      path.setAttribute('stroke-linecap', 'round'); path.setAttribute('opacity', '.55'); path.setAttribute('data-arc', key);
+      arcs.appendChild(path);
+    });
+    var dots = [];
+    for (var d = 1; d <= DAYS; d++) {
+      var p = pt(d, R), c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 6.5);
+      c.setAttribute('class', 'day-dot'); c.setAttribute('data-day', d);
+      c.style.fill = STAGES[stageOf(d)].color;
+      var t = document.createElementNS(NS, 'title'); t.textContent = 'Day ' + d + ': ' + STAGES[stageOf(d)].name; c.appendChild(t);
+      dotsG.appendChild(c); dots.push(c);
+    }
+    var marker = document.createElementNS(NS, 'circle');
+    marker.setAttribute('r', 15); marker.setAttribute('fill', 'none'); marker.setAttribute('stroke', '#3A3A3A'); marker.setAttribute('stroke-width', '1.5');
+    marker.style.transition = reduceMotion ? 'none' : 'cx .6s var(--ease), cy .6s var(--ease)';
+    dotsG.appendChild(marker);
+
+    var tabs = document.getElementById('phase-tabs');
+    ORDER.forEach(function (key) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'phase-tab'; b.setAttribute('aria-pressed', 'false'); b.dataset.stage = key;
+      b.style.setProperty('--c', STAGES[key].color);
+      b.innerHTML = '<i></i>' + STAGES[key].name;
+      b.addEventListener('click', function () { stop(); show(STAGES[key].from === 14 ? 14 : STAGES[key].from + (key === 'luteal' ? 3 : 0)); });
+      tabs.appendChild(b);
+    });
+
+    var elDay = document.getElementById('ring-day'), elStage = document.getElementById('ring-stage'),
+        elTitle = document.getElementById('phase-title'), elSum = document.getElementById('phase-summary'),
+        elE = document.getElementById('f-energy'), elM = document.getElementById('f-mood'), elS = document.getElementById('f-sleep'),
+        elC = document.getElementById('f-chance'), body = document.getElementById('phase-body'),
+        chanceDots = document.querySelectorAll('.chance .dots i');
+    var current = 0, currentStage = null;
+
+    function show(day) {
+      current = day;
+      var key = stageOf(day), s = STAGES[key];
+      elDay.textContent = day;
+      elStage.textContent = s.name;
+      elStage.style.color = s.color === 'var(--c-luteal)' ? 'var(--rose)' : s.color;
+      dots.forEach(function (c, i) {
+        var dd = i + 1;
+        c.setAttribute('r', dd === day ? 9 : 6.5);
+        c.style.opacity = stageOf(dd) === key ? 1 : 0.38;
+      });
+      var p = pt(day, R); marker.setAttribute('cx', p[0]); marker.setAttribute('cy', p[1]);
+      var lvl = chanceFor(day);
+      chanceDots.forEach(function (dot, i) { dot.classList.toggle('on', i < lvl); });
+      elC.textContent = chanceTextFor(day);
+      tabs.querySelectorAll('.phase-tab').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.stage === key ? 'true' : 'false'); });
+      if (key !== currentStage) {
+        currentStage = key;
+        var apply = function () { var s = STAGES[currentStage]; elTitle.textContent = s.name; elSum.textContent = s.summary; elE.textContent = s.energy; elM.textContent = s.mood; elS.textContent = s.sleep; body.classList.remove('out'); };
+        if (reduceMotion) { apply(); } else { body.classList.add('out'); setTimeout(apply, 220); }
+      }
+    }
+    dots.forEach(function (c) { c.addEventListener('click', function () { stop(); show(+c.getAttribute('data-day')); }); });
+
+    var timer = null, userTook = false;
+    function play() { if (timer || userTook || reduceMotion) return; timer = setInterval(function () { show(current % DAYS + 1); }, 1100); }
+    function pause() { clearInterval(timer); timer = null; }
+    function stop() { userTook = true; pause(); }
+    show(1);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { en[0].isIntersecting ? play() : pause(); }, { threshold: 0.35 }).observe(document.getElementById('ring'));
+    }
+
+    // ---- Open in the App Store prompt ---------------------------------------
+    // Phones only, once a week at most; "Continue to website" just closes it.
+    var sheet = document.getElementById('sheet'), scrim = document.getElementById('sheet-scrim');
+    var params = new URLSearchParams(location.search);
+    var dismissedAt = +(store('alignd.appPrompt') || 0);
+    var target = isIOS ? APP_STORE_URL : (isAndroid && PLAY_LIVE ? PLAY_URL : null);
+    var fromHere = document.referrer && document.referrer.indexOf(location.host) !== -1;
+    var shouldPrompt = target && !params.has('web') && !fromHere && Date.now() - dismissedAt > 7 * 864e5;
+
+    function openSheet() {
+      if (!isIOS) { document.getElementById('sheet-open').textContent = 'Open in Google Play'; }
+      document.getElementById('sheet-open').href = target;
+      sheet.hidden = false; scrim.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('open'); scrim.classList.add('open'); }); });
+      setTimeout(function () { sheet.focus({ preventScroll: true }); }, 400);
+    }
+    function closeSheet() {
+      store('alignd.appPrompt', String(Date.now()));
+      sheet.classList.remove('open'); scrim.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(function () { sheet.hidden = true; scrim.hidden = true; }, reduceMotion ? 0 : 500);
+    }
+    document.getElementById('sheet-web').addEventListener('click', closeSheet);
+    scrim.addEventListener('click', closeSheet);
+    document.getElementById('sheet-open').addEventListener('click', function () { store('alignd.appPrompt', String(Date.now())); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+    if (shouldPrompt) setTimeout(openSheet, 700);
+  })();
   </script>
 </body>
 </html>
